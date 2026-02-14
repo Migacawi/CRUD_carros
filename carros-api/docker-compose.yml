@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: carros_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www
+    depends_on:
+      - db
+    networks:
+      - carros_net
+
+  db:
+    image: mysql:8.0
+    container_name: carros_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: carros_db
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    networks:
+      - carros_net
+
+networks:
+  carros_net:
